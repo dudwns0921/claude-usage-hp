@@ -688,6 +688,12 @@ final class ServerPoller {
     static let longestDelay: TimeInterval = 3600
     // How often it looks for an account whose time has come.
     static let tick: TimeInterval = 30
+    // How often a stopped account's keychain item is read again. Short, since
+    // the person has just run `claude` to renew the login and is watching for
+    // the mark to clear; the look sends nothing while the token is the old one.
+    // Half a tick, so that every tick finds it due: a wait of a whole tick is
+    // still a moment short when the next tick comes, and waits for two.
+    static let stoppedLook: TimeInterval = tick / 2
     static let key = "serverOrganizations"
 
     // Called when a choice or an outcome changes: the menu and the panel's
@@ -852,9 +858,9 @@ final class ServerPoller {
         var state = states[id] ?? State()
         let wait = nextDelay(after: outcome, previous: state.delay)
         state.outcome = outcome
-        // A stopped account is looked at again at the usual pace, and that
-        // look ends at the keychain until the token there has changed.
-        state.delay = wait.isFinite ? wait : ServerPoller.interval
+        // A stopped account is looked at again soon, and that look ends at
+        // the keychain until the token there has changed.
+        state.delay = wait.isFinite ? wait : ServerPoller.stoppedLook
         state.due = Date().addingTimeInterval(state.delay)
 
         switch outcome {

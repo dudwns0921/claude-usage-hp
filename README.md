@@ -168,7 +168,7 @@ The mod only learns a plan's numbers when a Claude Code session on this Mac gets
 - **Unticked accounts are untouched**: no Keychain read, no request. This holds per config folder: if a ticked account's folder has since been logged in to another organization, the login now in that folder is read and the one profile request above is sent with it. The Keychain item of the default config folder is never read, ticked or not.
 - **The token is not kept**: it is read for each attempt, used for that attempt's requests and dropped. It is never written to a file, preferences or a log, never passed on a command line, and never refreshed; the app writes nothing to the Keychain.
 - **In the HUD**: a ticked account carries a small `SERVER SYNC` tag left of its age (`SERVER SYNC 2m`), filled with the theme's colour for a well-filled bar. It is a label, not a button. If the last attempt failed the tag reads `SERVER FAIL` and is filled with the theme's red (`SERVER FAIL 3h`), and the last numbers stay; the reason is on that account's line in the submenu. The menu bar title does not change while a request is out.
-- **When the login has expired**: the app does not refresh it. Run `claude` once with that account's config directory and Claude Code renews it; the app picks the new one up by itself.
+- **When the login has expired**: the app does not refresh it. Run `claude` once with that account's config directory and Claude Code renews it; the app picks the new one up by itself. While it is expired the app only reads the Keychain again every 30 seconds and sends nothing to the server, so the mark clears about 30 seconds after the renewal.
 
 Know before you tick:
 

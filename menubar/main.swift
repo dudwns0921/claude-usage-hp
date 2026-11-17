@@ -1307,7 +1307,7 @@ if CommandLine.arguments.contains("--server-backoff-table") {
         var texts: [String] = []
         for _ in 0..<times {
             wait = poller.nextDelay(after: outcome, previous: wait)
-            texts.append(wait.isFinite ? String(Int(wait)) : "halt")
+            texts.append(wait.isFinite ? String(Int(wait)) : "halt(look \(Int(ServerPoller.tick)))")
         }
         return texts.joined(separator: " ")
     }
